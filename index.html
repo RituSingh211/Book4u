@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BookHome4u</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <style>
+    body { 
+      margin: 0; 
+      font-family: Arial, sans-serif; 
+      background: #f9f9f9; 
+      scroll-behavior: smooth;
+    }
+    a { text-decoration: none; color: inherit; }
+
+    /* Navbar */
+    .navbar {
+      background: #2c3e50;
+      color: white;
+      padding: 15px 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+    .navbar h1 { margin: 0; }
+    .navbar ul {
+      list-style: none;
+      display: flex;
+      gap: 20px;
+      padding: 0;
+      margin: 0;
+    }
+    .navbar ul li a { 
+      color: white; 
+      font-weight: bold; 
+      transition: color 0.3s, border-bottom 0.3s;
+      padding-bottom: 5px;
+    }
+    .navbar ul li a:hover, 
+    .navbar ul li a.active {
+      color: #1abc9c;
+      border-bottom: 2px solid #1abc9c;
+    }
+
+    /* Header with video */
+    .header {
+      position: relative;
+      height: 90vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      overflow: hidden;
+      text-align: center;
+    }
+    .header::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.3));
+      z-index: 0;
+    }
+    #bg-video {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      object-fit: cover;
+      z-index: -1;
+    }
+    .header-content {
+      position: relative;
+      z-index: 1;
+      text-shadow: 2px 2px 8px rgba(0,0,0,0.8);
+      animation: fadeSlide 2s ease-out forwards;
+      color: #fff;
+    }
+    .header-content h1 {
+      font-size: 60px;
+      margin-bottom: 10px;
+      letter-spacing: 2px;
+    }
+    .header-content p {
+      font-size: 20px;
+      margin-bottom: 20px;
+    }
+    @keyframes fadeSlide {
+      0% { opacity: 0; transform: translateY(30px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+    .header-btn {
+      display: inline-block;
+      background: #1abc9c;
+      color: white;
+      padding: 14px 30px;
+      border-radius: 30px;
+      font-weight: bold;
+      font-size: 18px;
+      transition: background 0.3s, transform 0.3s;
+    }
+    .header-btn:hover {
+      background: #16a085;
+      transform: scale(1.05);
+    }
+
+    /* Cards (Categories & Books) */
+    .section-block { padding: 60px 20px; text-align: center; }
+    .grid {
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+      flex-wrap: wrap;
+    }
+    .card-round {
+      width: 140px;
+      text-align: center;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .card-round img {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      object-fit: cover;
+      margin-bottom: 10px;
+    }
+    .card-round:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    }
+
+    .book-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 25px;
+    }
+    .book {
+      background: white;
+      padding: 15px;
+      border-radius: 12px;
+      text-align: center;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .book img { width: 100%; height: 250px; object-fit: cover; border-radius: 10px; }
+    .book h3 { margin: 10px 0; }
+    .book p { font-weight: bold; color: green; }
+    .book:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    }
+    .btn {
+      display: inline-block;
+      padding: 8px 12px;
+      margin-top: 10px;
+      background: #2c3e50;
+      color: white;
+      border-radius: 5px;
+      transition: background 0.3s;
+    }
+    .btn:hover { background: #1abc9c; }
+
+    /* Footer */
+    footer {
+      background: #2c3e50;
+      color: white;
+      padding: 40px 20px;
+      display: flex;
+      justify-content: space-around;
+      flex-wrap: wrap;
+      text-align: left;
+    }
+    footer div { flex: 1; min-width: 200px; margin: 10px; }
+    footer h3, footer h2 { margin-bottom: 15px; }
+    footer ul { list-style: none; padding: 0; }
+    footer ul li { margin: 8px 0; }
+    footer ul li a { color: white; transition: color 0.3s; }
+    footer ul li a:hover { color: #1abc9c; }
+    .social-icons a {
+      margin-right: 15px;
+      font-size: 22px;
+      color: white;
+      transition: color 0.3s;
+    }
+    .social-icons a:hover { color: #1abc9c; }
+    .footer-bottom {
+      background: #1a252f;
+      text-align: center;
+      color: #ccc;
+      padding: 15px;
+      font-size: 14px;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .navbar { flex-direction: column; text-align: center; }
+      .navbar ul { justify-content: center; flex-wrap: wrap; }
+      .header-content h1 { font-size: 40px; }
+      .header-content p { font-size: 16px; }
+    }
+    @media (max-width: 576px) {
+      .header-content h1 { font-size: 28px; }
+      .card-round img { width: 80px; height: 80px; }
+      .book img { height: 200px; }
+      footer { flex-direction: column; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <div class="navbar">
+    <h1>BookHome4u</h1>
+    <ul>
+      <li><a href="#home" class="active">Home</a></li>
+      <li><a href="#books">Books</a></li>
+      <li><a href="#authors">Authors</a></li>
+      <li><a href="#categories">Categories</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+
+  <!-- Header -->
+  <div class="header" id="home">
+    <video autoplay muted loop playsinline id="bg-video">
+      <source src="https://www.pexels.com/download/video/2268807/" type="video/mp4">
+    </video>
+    <div class="header-content">
+      <h1>Welcome to BookHome4u</h1>
+      <p>Discover, Read and Buy your favorite books</p>
+      <a href="#books" class="header-btn">Explore Now</a>
+    </div>
+  </div>
+
+  <!-- Categories -->
+  <div class="section-block" id="categories">
+    <h2>Book Categories</h2>
+    <div class="grid">
+      <div class="card-round"><img src="https://i.pinimg.com/1200x/1b/da/26/1bda2661bde1daaa7f3bc85588cb829d.jpg"><p>Novels</p></div>
+      <div class="card-round"><img src="https://i.pinimg.com/736x/1b/90/dc/1b90dc14bfa4966f92da58ec763b8f75.jpg"><p>Science</p></div>
+      <div class="card-round"><img src="https://i.pinimg.com/736x/ff/64/53/ff6453aefe6626f2b029c2bd24cf928f.jpg"><p>History</p></div>
+      <div class="card-round"><img src="https://i.pinimg.com/736x/42/ff/79/42ff796e063bea1fc38f9131ce4b96f9.jpg"><p>Journal</p></div>
+    </div>
+  </div>
+
+  <!-- Featured Books -->
+  <div class="section-block" id="books">
+    <h2>Most loved Books</h2>
+    <div class="book-grid">
+      <div class="book"><img src="https://i.pinimg.com/1200x/e4/c2/3e/e4c23e832181b6911abb17b235046836.jpg"><h3>Novel</h3><p>$15</p><a href="#" class="btn">Add to Cart</a></div>
+      <div class="book"><img src="https://i.pinimg.com/1200x/4b/ad/e9/4bade9ea8c15d5d151aee5960224440b.jpg"><h3>Self Development</h3><p>$20</p><a href="#" class="btn">Add to Cart</a></div>
+      <div class="book"><img src="https://i.pinimg.com/736x/e4/33/62/e433629a3b662de90d493fcd93f31e50.jpg"><h3>Focus</h3><p>$18</p><a href="#" class="btn">Add to Cart</a></div>
+      <div class="book"><img src="https://i.pinimg.com/736x/fb/df/94/fbdf94e0aa1a9619e22ed87f618a25c6.jpg"><h3>Fictional</h3><p>$25</p><a href="#" class="btn">Add to Cart</a></div>
+    </div>
+  </div>
+
+  <!-- Authors -->
+  <div class="section-block" id="authors">
+    <h2>Our Authors</h2>
+    <div class="grid">
+      <div class="card-round"><img src="https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcRL7UwIeHYzBz38Epf8xWdqPJHrxrBguDVIzxL1iqKueD2kmY6k"><p>Lewis Carroll</p></div>
+      <div class="card-round"><img src="https://www.oliveboard.in/blog/wp-content/uploads/2023/05/R-K-Narayan.jpg"><p>R.K.Narayan</p></div>
+      <div class="card-round"><img src="https://encrypted-tbn2.gstatic.com/images?q=tbn:ANd9GcSIfVh-w_kB2t2JiqKSaMllgFU_EzCKlQ-BbI3fE-oRU5IzfYtDx8tXy59uoNHVTfDKwXyHOaDKMKb3yibTIAo7LdmCNg5i0BHn4Id9R8E"><p>Chetan Bhagat</p></div>
+      <div class="card-round"><img src="https://encrypted-tbn3.gstatic.com/images?q=tbn:ANd9GcQVZjGhX6k6OGDslqlmXEv9RlT_DOwiiW9iHk-42iOpCTZo9ALT"><p>Gabriel García</p></div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer id="contact">
+    <div>
+      <h2>Follow Us</h2>
+      <div class="social-icons">
+        <a href="#"><i class="fa-brands fa-whatsapp"></i></a>
+        <a href="#"><i class="fa-brands fa-facebook"></i></a>
+        <a href="#"><i class="fa-brands fa-instagram"></i></a>
+        <a href="#"><i class="fa-brands fa-linkedin"></i></a>
+      </div>
+    </div>
+    <div>
+      <h3>Quick Links</h3>
+      <ul>
+        <li><a href="#">About Us</a></li>
+        <li><a href="#">Contact Us</a></li>
+        <li><a href="#">Bulk Purchase</a></li>
+        <li><a href="#">Return & Replacement</a></li>
+        <li><a href="#">Privacy Policy</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3>About the Shop</h3>
+      <p>Welcome to BookHome4u, your ultimate destination for books. From bestsellers to hidden gems, our curated collection spans genres ensuring there's something for everyone.</p>
+    </div>
+  </footer>
+  <div class="footer-bottom">
+    © 2025 BookHome4u · Refund Policy · Privacy Policy · Terms of Service · Shipping Policy · Contact Information
+  </div>
+
+</body>
+</html>
